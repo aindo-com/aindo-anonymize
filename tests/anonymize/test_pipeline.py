@@ -169,3 +169,20 @@ def test_column_ordering(integer_column: pd.Series, steps: list[dict[str, Any]])
 
     assert isinstance(out, pd.DataFrame)
     assert df.columns.to_list() == out.columns.to_list()
+
+
+@pytest.mark.parametrize("index", [pd.Index([1001, 1002, 1003, 1004, 1005]), pd.RangeIndex(3, 8)])
+def test_run_keeps_input_index(string_column: pd.Series, integer_column: pd.Series, index: pd.Index):
+    config_data: dict[str, Any] = {
+        "steps": [
+            {"columns": ["integer_column"], "method": {"type": "perturbation_numerical", "alpha": 0.1, "seed": SEED}},
+            {"columns": ["string_column"], "method": {"type": "key_hashing", "key": "secret key"}},
+        ]
+    }
+    dataframe = pd.DataFrame({"string_column": string_column, "integer_column": integer_column}).iloc[:5]
+    expected = AnonymizationPipeline(Config.from_dict(config_data)).run(dataframe)
+
+    out = AnonymizationPipeline(Config.from_dict(config_data)).run(dataframe.set_axis(index))
+
+    assert out.index.equals(index)
+    assert out.reset_index(drop=True).equals(expected)
