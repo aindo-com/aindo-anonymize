@@ -53,6 +53,7 @@ class BaseSingleColumnTechnique(BaseTechnique, ABC):
             The anonymized version of the input data.
         """
         out: pd.Series = self._apply_to_col(col)
+        out.index = col.index
         if self.preserve_type:
             return out.astype(col.dtype, copy=False)
         else:
