@@ -10,7 +10,7 @@ import pytest
 from aindo.anonymize.config import Config
 from aindo.anonymize.pipeline import AnonymizationPipeline
 from aindo.anonymize.techniques import KeyHashing, PerturbationNumerical
-from tests.anonymize.conftest import SEED
+from tests.anonymize.conftest import COL_SIZE, SEED
 from tests.anonymize.utils import assert_missing_values, insert_missing_values
 
 EXAMPLE_CONFIG: Config = Config.from_dict(
@@ -171,7 +171,11 @@ def test_column_ordering(integer_column: pd.Series, steps: list[dict[str, Any]])
     assert df.columns.to_list() == out.columns.to_list()
 
 
-@pytest.mark.parametrize("index", [pd.Index([1001, 1002, 1003, 1004, 1005]), pd.RangeIndex(3, 8)])
+@pytest.mark.parametrize(
+    "index",
+    [pd.Index([f"p{i}" for i in range(COL_SIZE)]), pd.RangeIndex(3, 3 + COL_SIZE)],
+    ids=["string", "shifted-range"],
+)
 def test_run_keeps_input_index(string_column: pd.Series, integer_column: pd.Series, index: pd.Index):
     config_data: dict[str, Any] = {
         "steps": [
@@ -179,7 +183,7 @@ def test_run_keeps_input_index(string_column: pd.Series, integer_column: pd.Seri
             {"columns": ["string_column"], "method": {"type": "key_hashing", "key": "secret key"}},
         ]
     }
-    dataframe = pd.DataFrame({"string_column": string_column, "integer_column": integer_column}).iloc[:5]
+    dataframe = pd.DataFrame({"string_column": string_column, "integer_column": integer_column})
     expected = AnonymizationPipeline(Config.from_dict(config_data)).run(dataframe)
 
     out = AnonymizationPipeline(Config.from_dict(config_data)).run(dataframe.set_axis(index))
