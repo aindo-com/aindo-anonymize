@@ -6,6 +6,13 @@ SPDX-License-Identifier: MIT
 
 # Changelog
 
+## [1.1.6](https://github.com/aindo-com/aindo-anonymize/compare/v1.1.5...v1.1.6) (2026-12-17)
+
+
+### Bug Fixes
+
+* keep the input index on anonymized columns ([#29](https://github.com/aindo-com/aindo-anonymize/issues/29)) ([5b630e7](https://github.com/aindo-com/aindo-anonymize/commit/5b630e70298b62e39e4b3c339fe095ef1ddd7287))
+
 ## [1.1.5](https://github.com/aindo-com/aindo-anonymize/compare/v1.1.4...v1.1.5) (2026-07-28)
 
 
