@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="https://www.aindo.com/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -989,31 +989,31 @@ using the <em>Explicit</em> and the <em>Declarative</em> approaches.</p>
 <div class="language-python highlight"><span class="filename">Load UCI Adult dataset</span><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 
 <span class="n">dtypes</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;age&quot;</span><span class="p">:</span> <span class="s2">&quot;int&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;workclass&quot;</span><span class="p">:</span> <span class="s2">&quot;category&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;fnlwgt&quot;</span><span class="p">:</span> <span class="s2">&quot;int&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;education&quot;</span><span class="p">:</span> <span class="s2">&quot;category&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;education-num&quot;</span><span class="p">:</span> <span class="s2">&quot;category&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;marital-status&quot;</span><span class="p">:</span> <span class="s2">&quot;category&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;occupation&quot;</span><span class="p">:</span> <span class="s2">&quot;category&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;relationship&quot;</span><span class="p">:</span> <span class="s2">&quot;category&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;race&quot;</span><span class="p">:</span> <span class="s2">&quot;category&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;sex&quot;</span><span class="p">:</span> <span class="s2">&quot;category&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;capital-gain&quot;</span><span class="p">:</span> <span class="s2">&quot;int&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;capital-loss&quot;</span><span class="p">:</span> <span class="s2">&quot;int&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;hours-per-week&quot;</span><span class="p">:</span> <span class="s2">&quot;int&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;native-country&quot;</span><span class="p">:</span> <span class="s2">&quot;category&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="s2">&quot;category&quot;</span><span class="p">,</span>
+    <span class="s2">"age"</span><span class="p">:</span> <span class="s2">"int"</span><span class="p">,</span>
+    <span class="s2">"workclass"</span><span class="p">:</span> <span class="s2">"category"</span><span class="p">,</span>
+    <span class="s2">"fnlwgt"</span><span class="p">:</span> <span class="s2">"int"</span><span class="p">,</span>
+    <span class="s2">"education"</span><span class="p">:</span> <span class="s2">"category"</span><span class="p">,</span>
+    <span class="s2">"education-num"</span><span class="p">:</span> <span class="s2">"category"</span><span class="p">,</span>
+    <span class="s2">"marital-status"</span><span class="p">:</span> <span class="s2">"category"</span><span class="p">,</span>
+    <span class="s2">"occupation"</span><span class="p">:</span> <span class="s2">"category"</span><span class="p">,</span>
+    <span class="s2">"relationship"</span><span class="p">:</span> <span class="s2">"category"</span><span class="p">,</span>
+    <span class="s2">"race"</span><span class="p">:</span> <span class="s2">"category"</span><span class="p">,</span>
+    <span class="s2">"sex"</span><span class="p">:</span> <span class="s2">"category"</span><span class="p">,</span>
+    <span class="s2">"capital-gain"</span><span class="p">:</span> <span class="s2">"int"</span><span class="p">,</span>
+    <span class="s2">"capital-loss"</span><span class="p">:</span> <span class="s2">"int"</span><span class="p">,</span>
+    <span class="s2">"hours-per-week"</span><span class="p">:</span> <span class="s2">"int"</span><span class="p">,</span>
+    <span class="s2">"native-country"</span><span class="p">:</span> <span class="s2">"category"</span><span class="p">,</span>
+    <span class="s2">"y"</span><span class="p">:</span> <span class="s2">"category"</span><span class="p">,</span>
 <span class="p">}</span>
-<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;adult.data&quot;</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">dtypes</span><span class="o">.</span><span class="n">keys</span><span class="p">()),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtypes</span><span class="p">)</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"adult.data"</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">dtypes</span><span class="o">.</span><span class="n">keys</span><span class="p">()),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtypes</span><span class="p">)</span>
 </code></pre></div></p>
 <h2 id="explicit-approach">Explicit approach</h2>
 <p>In the explicit the user directly instantiates techniques and apply them to specific columns. 
 <div class="language-python highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">aindo.anonymize.techniques</span><span class="w"> </span><span class="kn">import</span> <span class="n">Binning</span><span class="p">,</span> <span class="n">TopBottomCodingCategorical</span> <span class="c1"># (1)!</span>
 
 <span class="c1"># Replace education categories representing less or equal than 1%</span>
-<span class="c1"># of values with &quot;OTHER&quot;</span>
-<span class="n">anonymizer</span> <span class="o">=</span> <span class="n">TopBottomCodingCategorical</span><span class="p">(</span><span class="n">q</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">other_label</span><span class="o">=</span><span class="s2">&quot;OTHER&quot;</span><span class="p">)</span> <span class="c1"># (2)!</span>
+<span class="c1"># of values with "OTHER"</span>
+<span class="n">anonymizer</span> <span class="o">=</span> <span class="n">TopBottomCodingCategorical</span><span class="p">(</span><span class="n">q</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">other_label</span><span class="o">=</span><span class="s2">"OTHER"</span><span class="p">)</span> <span class="c1"># (2)!</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">anonymizer</span><span class="o">.</span><span class="n">anonymize_column</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">education</span><span class="p">))</span> <span class="c1"># (3)!</span>
 
 <span class="c1"># Group age values into discrete bins and replace each age</span>
@@ -1047,7 +1047,7 @@ to be performed in the desired order, defining a pipeline of operations.
 <div class="language-python highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">yaml</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">aindo.anonymize</span><span class="w"> </span><span class="kn">import</span> <span class="n">AnonymizationPipeline</span><span class="p">,</span> <span class="n">Config</span>
 
-<span class="n">config</span> <span class="o">=</span> <span class="n">Config</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">yaml</span><span class="o">.</span><span class="n">safe_load</span><span class="p">(</span><span class="s2">&quot;config.yml&quot;</span><span class="p">))</span>
+<span class="n">config</span> <span class="o">=</span> <span class="n">Config</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">yaml</span><span class="o">.</span><span class="n">safe_load</span><span class="p">(</span><span class="s2">"config.yml"</span><span class="p">))</span>
 <span class="n">pipeline</span> <span class="o">=</span> <span class="n">AnonymizationPipeline</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">pipeline</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">df</span><span class="p">))</span>
 </code></pre></div></p>
@@ -1178,10 +1178,10 @@ to be performed in the desired order, defining a pipeline of operations.
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.annotate", "content.code.copy", "navigation.tabs", "navigation.instant", "navigation.instant.progress", "navigation.indexes", "navigation.tracking", "navigation.path", "navigation.sections", "navigation.top", "navigation.footer"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.annotate", "content.code.copy", "navigation.tabs", "navigation.instant", "navigation.instant.progress", "navigation.indexes", "navigation.tracking", "navigation.path", "navigation.sections", "navigation.top", "navigation.footer"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

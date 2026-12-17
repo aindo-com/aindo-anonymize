@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="https://www.aindo.com/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -931,8 +931,8 @@ configure its options, and then apply it to your data:</p>
 <div class="language-python highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">aindo.anonymize.techniques</span><span class="w"> </span><span class="kn">import</span> <span class="n">CharacterMasking</span>
 
-<span class="n">col</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="s2">&quot;John&quot;</span><span class="p">,</span> <span class="s2">&quot;Mark&quot;</span><span class="p">,</span> <span class="s2">&quot;Lucy&quot;</span><span class="p">,</span> <span class="s2">&quot;Alice&quot;</span><span class="p">])</span>
-<span class="n">masking</span> <span class="o">=</span> <span class="n">CharacterMasking</span><span class="p">(</span><span class="n">starting_direction</span><span class="o">=</span><span class="s2">&quot;right&quot;</span><span class="p">,</span> <span class="n">mask_length</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">col</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="s2">"John"</span><span class="p">,</span> <span class="s2">"Mark"</span><span class="p">,</span> <span class="s2">"Lucy"</span><span class="p">,</span> <span class="s2">"Alice"</span><span class="p">])</span>
+<span class="n">masking</span> <span class="o">=</span> <span class="n">CharacterMasking</span><span class="p">(</span><span class="n">starting_direction</span><span class="o">=</span><span class="s2">"right"</span><span class="p">,</span> <span class="n">mask_length</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 
 <span class="n">masking</span><span class="o">.</span><span class="n">anonymize_column</span><span class="p">(</span><span class="n">col</span><span class="p">)</span>
 <span class="c1"># 0     Jo**</span>
@@ -1051,10 +1051,10 @@ configure its options, and then apply it to your data:</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["content.code.annotate", "content.code.copy", "navigation.tabs", "navigation.instant", "navigation.instant.progress", "navigation.indexes", "navigation.tracking", "navigation.path", "navigation.sections", "navigation.top", "navigation.footer"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["content.code.annotate", "content.code.copy", "navigation.tabs", "navigation.instant", "navigation.instant.progress", "navigation.indexes", "navigation.tracking", "navigation.path", "navigation.sections", "navigation.top", "navigation.footer"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
