@@ -26,6 +26,11 @@ jobs:
   publish:
     name: Publish library documentation
     runs-on: ubuntu-latest
+    # Serialize all pushes to the docs-site branch (e.g. 'dev' from main-ci-flow.yml
+    # and 'latest' from release.yml) to avoid non-fast-forward push failures.
+    concurrency:
+      group: docs-site
+      cancel-in-progress: false
     steps:
       - name: Checkout docs-site
         uses: actions/checkout@v4

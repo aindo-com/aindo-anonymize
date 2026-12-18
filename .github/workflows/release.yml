@@ -10,14 +10,16 @@ on:
     branches:
     - main
 
-permissions:
-  contents: write
-  pull-requests: write
+# Least privilege: no permissions by default, each job declares only what it needs.
+permissions: {}
 
 jobs:
   release:
     name: Release
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
     outputs:
       releases_created: ${{ steps.release.outputs.releases_created }}
       tag_name: ${{ steps.release.outputs.tag_name }}
@@ -48,6 +50,8 @@ jobs:
     needs: [release]
     if: needs.release.outputs.releases_created == 'true'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
 
     steps:
     - name: Checkout release ${{ needs.release.outputs.tag_name }}
@@ -127,5 +131,7 @@ jobs:
     needs: [release, publish-to-pypi]
     if: needs.release.outputs.releases_created == 'true'
     uses: ./.github/workflows/docs-update.yml
+    permissions:
+      contents: write # required by 'mike deploy --push'
     with:
       tag: '${{ needs.release.outputs.tag_name }}'
