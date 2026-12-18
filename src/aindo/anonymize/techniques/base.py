@@ -54,10 +54,9 @@ class BaseSingleColumnTechnique(BaseTechnique, ABC):
         """
         out: pd.Series = self._apply_to_col(col)
         out.index = col.index
-        if self.preserve_type:
-            return out.astype(col.dtype, copy=False)
-        else:
-            return out
+        if self.preserve_type and out.dtype != col.dtype:
+            out = out.astype(col.dtype)
+        return out
 
     def anonymize(self, dataframe: pd.DataFrame) -> pd.DataFrame:
         """Applies the anonymization technique to a single-column dataframe.

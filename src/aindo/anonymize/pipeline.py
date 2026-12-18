@@ -5,7 +5,7 @@
 """A high-level interface for orchestrating the anonymization process."""
 
 import itertools
-from typing import cast
+from collections.abc import Hashable
 
 import pandas as pd
 
@@ -42,24 +42,19 @@ class AnonymizationPipeline:
         if len(self.config.steps) == 0:
             return pd.DataFrame()
 
-        with pd.option_context("mode.copy_on_write", True):
-            used_cols: set[str] = set(
-                itertools.chain.from_iterable(step.columns or dataframe.columns for step in self.config.steps)
-            )
-            unused_cols: set[str] = set(dataframe.columns.to_list()) - used_cols
-            result: pd.DataFrame = dataframe.drop(labels=cast(list, unused_cols), axis=1)
+        used_cols: set[Hashable] = set(
+            itertools.chain.from_iterable(step.columns or dataframe.columns for step in self.config.steps)
+        )
+        columns: dict[Hashable, pd.Series] = {name: dataframe[name] for name in dataframe.columns if name in used_cols}
 
-            for step in self.config.steps:
-                method: BaseSpec = step.method
-                if step.columns is None:
-                    result = method.anonymize(result)
-                    continue
+        for step in self.config.steps:
+            method: BaseSpec = step.method
+            names: list[Hashable] = list(step.columns) if step.columns is not None else list(columns)
+            step_input = pd.DataFrame({name: columns[name] for name in names}, copy=False)
+            anonymized: pd.DataFrame = method.anonymize(step_input)
+            if step.columns is None:
+                columns = {name: anonymized[name] for name in anonymized.columns}
+            else:
+                columns.update({name: anonymized[name] for name in names})
 
-                anonymized: pd.DataFrame = method.anonymize(result.loc[:, step.columns])
-                if method.preserve_type:
-                    result.loc[:, step.columns] = anonymized
-                else:
-                    for col_name in step.columns:
-                        result[col_name] = anonymized[col_name]
-
-            return result
+        return pd.DataFrame(columns, copy=False)

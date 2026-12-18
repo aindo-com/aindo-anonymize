@@ -29,7 +29,7 @@ class TestBaseSingleColumnTechnique:
 
         assert isinstance(out, pd.DataFrame)
         assert (out.A == 1).all()
-        assert (df.A == range(0, 10)).all()
+        assert (df.A == list(range(0, 10))).all()
 
     def test_anonymize_column_keeps_index(self):
         col = pd.Series(range(5), index=[f"p{i}" for i in range(5)])
