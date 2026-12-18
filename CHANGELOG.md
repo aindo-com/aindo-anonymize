@@ -13,6 +13,11 @@ SPDX-License-Identifier: MIT
 
 * support pandas 3 ([#32](https://github.com/aindo-com/aindo-anonymize/issues/32)) ([c1f817e](https://github.com/aindo-com/aindo-anonymize/commit/c1f817e13c81856f225d9cbdf61ac7140563db62))
 
+### Build System
+
+* add Python 3.15 to supported versions ([#35](https://github.com/aindo-com/aindo-anonymize/issues/35)) ([fc8fc30](https://github.com/aindo-com/aindo-anonymize/commit/fc8fc306c8f5a1b608d317d101bcf3f34365513d))
+
+
 ## [1.1.6](https://github.com/aindo-com/aindo-anonymize/compare/v1.1.5...v1.1.6) (2026-12-17)
 
 
