@@ -6,6 +6,13 @@ SPDX-License-Identifier: MIT
 
 # Changelog
 
+## [1.2.0](https://github.com/aindo-com/aindo-anonymize/compare/v1.1.6...v1.2.0) (2026-12-18)
+
+
+### Features
+
+* support pandas 3 ([#32](https://github.com/aindo-com/aindo-anonymize/issues/32)) ([c1f817e](https://github.com/aindo-com/aindo-anonymize/commit/c1f817e13c81856f225d9cbdf61ac7140563db62))
+
 ## [1.1.6](https://github.com/aindo-com/aindo-anonymize/compare/v1.1.5...v1.1.6) (2026-12-17)
 
 
