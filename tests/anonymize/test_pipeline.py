@@ -190,3 +190,31 @@ def test_run_keeps_input_index(string_column: pd.Series, integer_column: pd.Seri
 
     assert out.index.equals(index)
     assert out.reset_index(drop=True).equals(expected)
+
+
+def test_input_not_mutated(dataframe_all_types: pd.DataFrame):
+    """Verifies that neither running the pipeline nor modifying its output alters the input dataframe."""
+    dataframe: pd.DataFrame = dataframe_all_types.copy(deep=True)
+    dataframe["unused_column"] = range(len(dataframe))
+    expected: pd.DataFrame = dataframe.copy(deep=True)
+    config_data: dict[str, Any] = {
+        "steps": [
+            {"columns": ["integer_column"], "method": {"type": "swapping", "alpha": 1.0, "seed": SEED}},
+            {"columns": ["integer_column"], "method": {"type": "perturbation_numerical", "alpha": 1.0, "seed": SEED}},
+            {"columns": ["numerical_column"], "method": {"type": "top_bottom_coding_numerical", "q": 0.2}},
+            {"columns": ["categorical_column"], "method": {"type": "top_bottom_coding_categorical", "q": 0.1}},
+            {"columns": ["string_column"], "method": {"type": "character_masking", "mask_length": 3}},
+            {"columns": ["datetime_column", "date_column"], "method": {"type": "identity"}},
+            {"columns": ["time_column"], "method": {"type": "data_nulling"}},
+            {"method": {"type": "identity"}},
+        ]
+    }
+    workflow = AnonymizationPipeline(config=Config.from_dict(config_data))
+    out: pd.DataFrame = workflow.run(dataframe)
+
+    pd.testing.assert_frame_equal(dataframe, expected)
+
+    # Write in place into the output: this must not reach the input data.
+    out.iloc[0] = out.iloc[-1]
+
+    pd.testing.assert_frame_equal(dataframe, expected)
