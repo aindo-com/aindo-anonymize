@@ -11,16 +11,19 @@ on:
       repository_ref:
         type: string
         required: true
-  workflow_call:
-    inputs:
-      repository_ref:
-        type: string
-        required: true
+        description: Git tag/ref to build and publish (e.g. v1.2.3)
+  # NOTE: do not add `workflow_call` here. PyPI Trusted Publishing does not support
+  # reusable workflows; release.yml has its own inlined publish jobs instead.
+
+# Least privilege: no permissions by default, each job declares only what it needs.
+permissions: {}
 
 jobs:
   build:
     name: Build distribution package
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
 
     steps:
     - name: Checkout release ${{ inputs.repository_ref }}

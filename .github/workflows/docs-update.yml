@@ -8,22 +8,39 @@ on:
   push:
     tags:
       - v[0-9]+.[0-9]+.[0-9]+
+  workflow_dispatch:
+    inputs:
+      tag:
+        type: string
+        required: true
+        description: Release tag whose documentation is published as 'latest' (e.g. v1.2.3)
   workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: false
+        default: ''
+        description: Release tag to publish as 'latest'. If empty, the 'dev' version is published from main.
 
 jobs:
   publish:
     name: Publish library documentation
     runs-on: ubuntu-latest
+    # Serialize all pushes to the docs-site branch (e.g. 'dev' from main-ci-flow.yml
+    # and 'latest' from release.yml) to avoid non-fast-forward push failures.
+    concurrency:
+      group: docs-site
+      cancel-in-progress: false
     steps:
       - name: Checkout docs-site
         uses: actions/checkout@v4
         with:
           ref: docs-site
 
-      - name: Checkout main branch
+      - name: Checkout ${{ inputs.tag || github.ref_name }}
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ inputs.tag || github.ref_name }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -39,11 +56,13 @@ jobs:
           git config user.email "${{ github.actor }}@users.noreply.github.com"
 
       - name:  Publish documentation for version 'dev'
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        if: ${{ inputs.tag == '' && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
         run: mike deploy dev --push
 
       - name: Publish documentation for version 'latest'
-        if: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/tags/') }}
+        if: ${{ inputs.tag != '' || (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')) }}
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
         run: |
-          VERSION_MAJOR_MINOR=$(echo "${{ github.ref_name }}" | sed 's/^v//' | awk -F. '{print $1 "." $2}')
+          VERSION_MAJOR_MINOR=$(echo "$TAG" | sed 's/^v//' | awk -F. '{print $1 "." $2}')
           mike deploy "$VERSION_MAJOR_MINOR" latest --update-aliases --push
