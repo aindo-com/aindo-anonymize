@@ -23,7 +23,7 @@ offering a collection of pseudonymization techniques such as masking, mocking, p
 pip install aindo-anonymize
 ```
 
-It officially supports Python versions from 3.10 to 3.14 (inclusive).
+It officially supports Python versions from 3.10 to 3.15 (inclusive).
 
 ## Quick example
 

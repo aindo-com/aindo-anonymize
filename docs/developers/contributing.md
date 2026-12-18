@@ -41,7 +41,7 @@ so setting up and running the tests should be straightforward.
 Before getting started, you'll need the following prerequisites:
 
 - git
-- any Python version between 3.10 and 3.14
+- any Python version between 3.10 and 3.15
 - ideally, though not required, a virtual environment tool (`venv`, `uv`, etc.) should be used.
 
 !!! Tip
